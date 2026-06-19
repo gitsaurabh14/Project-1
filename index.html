@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOM Project-1</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <header class="header">
+      <div class="logo">Task Manager</div>
+      <button id="themeToggle" class="theme-btn">🌙 Dark Mode</button>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <div class="section-title">Task Creation Module</div>
+        <form id="taskForm">
+          <div class="form-grid">
+            <div class="input-group">
+              <label>Task Title</label>
+              <input
+                type="text"
+                id="taskInput"
+                placeholder="Enter task title..."
+                required
+              />
+            </div>
+
+            <div class="input-group">
+              <label>Category</label>
+              <select id="categorySelect">
+                <option value="Work">Work</option>
+
+                <option value="Study">Study</option>
+
+                <option value="Personal">Personal</option>
+
+                <option value="Health">Health</option>
+
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="primary-btn">Add Task</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="section-title">Task List</div>
+
+        <div id="taskContainer">
+          <!-- Dynamic tasks appear here -->
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">Attributes vs Properties Demonstration</div>
+
+        <p class="section-description">
+          Open browser console and click the button. This demonstrates:
+
+          <strong>input.value</strong>
+
+          vs
+
+          <strong>input.getAttribute("value")</strong>
+        </p>
+
+        <div class="attribute-demo">
+          <!--
+                    value attribute = "Initial Value"
+
+                    input.value changes as user types.
+
+                    getAttribute("value") remains original.
+                -->
+
+          <input id="attributeInput" type="text" value="Initial Value" />
+
+          <button id="compareBtn" class="secondary-btn">Compare Values</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">DOM Manipulation Methods Demo</div>
+
+        <div id="domDemo">
+          <div class="demo-box">Original Element</div>
+        </div>
+
+        <div class="demo-buttons">
+          <button id="appendBtn">append()</button>
+
+          <button id="prependBtn">prepend()</button>
+
+          <button id="beforeBtn">before()</button>
+
+          <button id="afterBtn">after()</button>
+
+          <button id="replaceBtn">replaceWith()</button>
+
+          <button id="removeBtn">remove()</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">Event Propagation Demonstration</div>
+
+        <p class="section-description">
+          Open the console. Click the child button. Observe Bubbling and
+          Capturing order.
+        </p>
+
+        <div id="grandparent" class="grandparent">
+          Grandparent
+
+          <div id="parent" class="parent">
+            Parent
+
+            <button id="childBtn" class="child-btn">Child Button</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-title">Browser Rendering Pipeline</div>
+
+        <div class="pipeline">
+          <div class="pipeline-box">HTML</div>
+
+          <div class="arrow">↓</div>
+
+          <div class="pipeline-box">Parsing</div>
+
+          <div class="arrow">↓</div>
+
+          <div class="pipeline-box">Tokenization</div>
+
+          <div class="arrow">↓</div>
+
+          <div class="pipeline-box">DOM Tree</div>
+
+          <div class="arrow">↓</div>
+
+          <div class="pipeline-box">CSS</div>
+
+          <div class="arrow">↓</div>
+
+          <div class="pipeline-box">CSSOM Tree</div>
+
+          <div class="arrow">↓</div>
+
+          <div class="pipeline-box final">Render Tree</div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
